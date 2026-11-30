@@ -1,7 +1,20 @@
+'use client';
+
+import { usePathname } from 'next/navigation';
 import { MessageCircle } from 'lucide-react';
 import { WHATSAPP_NUMBER, buildWhatsAppUrl } from '@/lib/constants';
 
 export default function FloatingWhatsApp() {
+  const pathname = usePathname();
+
+  if (
+    pathname?.startsWith('/quick-print') ||
+    pathname?.startsWith('/admin') ||
+    pathname?.startsWith('/login')
+  ) {
+    return null;
+  }
+
   const url = buildWhatsAppUrl(
     WHATSAPP_NUMBER,
     'Hi Sowmya Studio, I have a question about a print order...'
